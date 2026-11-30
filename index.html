@@ -463,6 +463,50 @@ const TUT_END=[
 '„Was bleibt, sind die Splitter. Die hängen an dir, nicht an deinem Rucksack. Bring sie mir, dann bring ich dir was bei.“\nSie drückt dir ein kleines Säckchen in die Hand. „Für den Anfang.“\n+20 Seelensplitter',
 '„Und noch was. Nach jedem Wächter gibt es einen Schacht nach oben. Wer da hochklettert, bekommt mehr Splitter. Wer weitergeht … tja. Das musst du selbst wissen.“',
 '„Ach ja: Schau ab und zu auf die Kopfgeldliste am Stein. Da hängen die Biester, die uns am meisten Ärger machen. Wer eins erledigt, kriegt von mir eine ordentliche Ladung Splitter.“'];
+const GLORE={
+5:{pre:['Im Vorraum liegen Spitzhacken, verrostet und verbogen. An der Wand hat jemand Striche geritzt, sauber in Reihen, wie ein Arbeiter seine Schichten zählt.\nDie letzten Striche sind tief ins Gestein gehauen. Mit bloßen Fingern.','Brenn hat dir von ihm erzählt. Brakk Hollweg, der erste Hauer des Ordens. Er hat den Schacht gegraben, durch den du jeden Morgen hinabsteigst.\n„Er hat nie aufgehört zu graben“, sagte Brenn. „Auch nicht, als ihn keiner mehr bezahlt hat. Irgendwann kam er nicht mehr hoch. Und irgendwann war er nicht mehr Brakk.“'],
+ win:['Brakk sackt gegen die Wand. Für einen Moment sieht er dich an, und seine Augen sind klar.\n„Tiefer“, murmelt er. „Da unten ist noch was. Ich hab’s gehört. Ich musste weitergraben.“','Dann ist er still. An seinem Hals hängt ein Kettenglied mit dem Ordenszeichen, blankgerieben von einer Hand, die es tausendmal berührt hat.\n+Brakks Kettenglied · Splitter und Gold'],
+ m:{n:'Brakks Kettenglied',slot:'j'}},
+10:{pre:['Goblinzeichen an den Wänden, frisch gemalt mit Ruß. Sie zeigen immer dasselbe: einen großen Goblin mit einer Krone aus Blech, und darunter viele kleine, die sich verbeugen.','Die Goblins sind nicht aus den Höhlen gekommen, erzählt man sich im Lager. Sie sind aus dem Riss gestiegen, als er sich zum ersten Mal geöffnet hat. Krag war der erste, der verstanden hat, dass Ankerträger immer wieder kommen. Und immer wieder Gold dabei haben.'],
+ win:['Krag liegt auf dem Rücken, die Blechkrone ist ihm über die Augen gerutscht. Um ihn herum Säcke voller Münzen, Ringe, Abzeichen. Viele davon tragen das Zeichen des Ordens.','Ganz unten im Haufen liegt ein Brief, nie abgeschickt. „Liebe Ina, morgen geh ich wieder runter. Wenn ich zurückkomme, kauf ich dir den Garten.“ Kein Name darunter.\nDu steckst den Brief ein. Brenn wird wissen, wem er gehört.\n+Krags Blechkrone · Splitter und Gold'],
+ m:{n:'Krags Blechkrone',slot:'h'}},
+15:{pre:['Die Krypta ist still, aber nicht leer. Auf jedem Grab liegt eine frische Blume, aus Stoff genäht, weil hier unten nichts wächst.\nJemand pflegt diese Gräber. Seit sehr langer Zeit.','Morvane war die Totenpriesterin des Ordens, als es noch keinen Stein im Lager gab. Sie hat jeden begraben, der unten blieb. Als die Gräber zu viele wurden, ist sie geblieben, um sie zu bewachen.\nSie lässt niemanden durch. Sie glaubt, du willst die Toten stören.'],
+ win:['Morvane kniet vor einem Grab nieder, als hätte sie es so gewollt. „Du bist keiner von denen, die nehmen“, flüstert sie. „Das hätte ich früher merken sollen.“','Sie drückt dir eine der genähten Blumen in die Hand. Der Stoff ist alt, aber die Farbe ist noch da.\n„Bring sie hoch. Leg sie an den Stein. Für alle, die ich nicht hochbringen konnte.“\n+Morvanes Stoffblume · Splitter und Gold'],
+ m:{n:'Morvanes Stoffblume',slot:'j'}},
+20:{pre:['Die Krypta weitet sich zu einem Saal. Säulen, Banner, ein Thron. Alles älter als der Orden, älter als jede Karte, die Brenn besitzt.\nHier war ein Königreich, bevor der Riss es verschluckt hat.','Der Knochenkönig hat nie aufgehört zu herrschen. Er sitzt noch immer auf seinem Thron und wartet auf Untertanen. Wer lange genug in der Krypta bleibt, wird einer.'],
+ win:['Die Krone rollt über den Boden und bleibt vor deinen Füßen liegen. Die Knochen zerfallen zu Staub, als hätte nur der Wille des Königs sie zusammengehalten.','Unter dem Thron findest du eine Karte, in Gold auf Leder gezeichnet. Sie zeigt ein Land mit Flüssen und Städten. Und in der Mitte einen schwarzen Punkt mit der Aufschrift: Hier ruht der Stein. Rührt ihn nicht an.\n+Siegelring des Knochenkönigs · Splitter und Gold'],
+ m:{n:'Siegelring des Knochenkönigs',slot:'j'}},
+25:{pre:['Asche, knöcheltief. Sie ist warm, und manchmal bewegt sie sich, als atme etwas darunter.\nIn der Asche liegen Ordensabzeichen. Geschmolzen, verbogen, Dutzende.','Wenn ein Ankerträger in der Glut stirbt, wacht er am Stein wieder auf. Aber nicht alles von ihm kommt mit. Was zurückbleibt, verbrennt. Die Aschenbrut ist das, was aus all diesen Resten gewachsen ist.\nVielleicht ist auch ein Stück von dir darin.'],
+ win:['Die Aschenbrut zerfällt, und die Asche wird kalt. Zum ersten Mal ist es still in diesem Teil des Schlunds.','Zwischen den Resten glimmt ein kleiner Funke, der nicht ausgehen will. Als du ihn aufhebst, wärmt er deine Hand und zieht nicht an der Narbe.\n+Ewige Glut · Splitter und Gold'],
+ m:{n:'Ewige Glut',slot:'j'}},
+30:{pre:['Ein Amboss steht mitten im Glutschlund, so groß wie ein Wagen. Daneben Hämmer, Zangen, Formen. Eine Schmiede, gebaut für etwas sehr Großes.','Hild hat dir von ihrem Lehrmeister erzählt. Ignar, der beste Schmied, den der Orden je hatte. Er wollte ein Feuer finden, das heiß genug ist, um den Stein zu schmieden.\n„Er ist runtergestiegen und nie zurückgekommen“, sagte Hild. „Manchmal, wenn die Esse richtig brennt, glaube ich, ihn unten hämmern zu hören.“'],
+ win:['Ignaroth bricht zusammen, und die Flammen um ihn erlöschen. Was übrig bleibt, ist ein alter Mann mit verbrannten Händen und einem Hammer, den er nicht loslässt.\n„Sag Hild …“, beginnt er. Dann nichts mehr.','Der Hammer ist zu schwer für dich. Aber an seinem Gürtel hängt ein Handschuh aus Schmiedeleder, mit Hilds Zeichen darauf. Er muss ihn ihr gemacht haben, damals, und nie gegeben.\n+Ignars Schmiedehandschuh · Splitter und Gold'],
+ m:{n:'Ignars Schmiedehandschuh',slot:'g'}},
+35:{pre:['Das Eis hier ist klar wie Glas. Darin eingeschlossen: Menschen. Ankerträger, stehend, die Waffen gezogen, als hätten sie etwas aufhalten wollen.','Skadi gehörte zu Vargas erster Expedition. Als die Frostgruft aufbrach und etwas aus der Tiefe heraufstieg, ist sie zurückgeblieben, um es aufzuhalten. Sie hat das Eis gerufen, und das Eis hat sie behalten.\nVarga spricht nie über sie.'],
+ win:['Skadis Eis bricht. Sie fällt dir entgegen, leicht wie Schnee, und für einen Herzschlag ist sie nur eine Frau mit blauen Lippen und müden Augen.\n„Hält das Tor noch?“, fragt sie. Du nickst, obwohl du es nicht weißt.','Sie lächelt und wird zu Frost. Zurück bleibt ihr Speer, und an seinem Schaft ein eingeritztes V.\nVarga wird ihn erkennen.\n+Skadis Frostspeer · Splitter und Gold'],
+ m:{n:'Skadis Frostspeer',slot:'w'}},
+40:{pre:['Fußspuren im Eis, so groß, dass du in einer davon liegen könntest. Sie führen nach unten. Immer nach unten.','Hrimfang war schon hier, bevor der Stein kam, bevor das Königreich fiel, bevor irgendjemand einen Namen hatte. Er schläft die meiste Zeit. Wenn er wach ist, friert der Riss zu.\nBrenn sagt, das Frost in der Gruft ist nur sein Atem.'],
+ win:['Hrimfang legt den Kopf auf das Eis, langsam, wie ein alter Hund, der endlich schlafen darf. Seine Augen schließen sich, und zum ersten Mal seit Jahrhunderten wird es in der Gruft ein wenig wärmer.','Eine seiner Schuppen hat sich gelöst, groß wie ein Schild und kalt wie die Nacht.\n+Hrimfangs Schuppe · Splitter und Gold'],
+ m:{n:'Hrimfangs Schuppe',slot:'a'}},
+45:{pre:['Hier hört alles auf. Kein Gestein, kein Eis, nur Dunkelheit, die sich anfühlt wie Wasser.\nIn der Mitte steht jemand und wartet.','Der Leerenhüter war der erste. Der erste Mensch, der den Stein berührt hat, lange bevor es einen Orden gab. Seine Narbe war die erste Narbe. Er hat so lange gewacht, dass nichts mehr von ihm übrig ist außer der Wache selbst.'],
+ win:['Der Leerenhüter senkt die Sense. Unter der Kapuze ist kein Gesicht, nur eine Hand, ausgestreckt, mit einer Narbe, die genau aussieht wie deine.','„Du bist der Nächste“, sagt eine Stimme, die nicht aus seinem Mund kommt. „Oder der Letzte. Das entscheidest du.“\nDann ist er fort, und an seiner Stelle liegt sein Mantel.\n+Mantel des ersten Hüters · Splitter und Gold'],
+ m:{n:'Mantel des ersten Hüters',slot:'a'}}};
+const FUNDE=[
+['n1','Zettel, angenagelt','„Wer das liest: Die Ratten hier fressen alles. Auch Stiefel. Schlaf nicht ohne Stiefel. – J.“'],
+['n2','Kreidestriche','Jemand hat an die Wand geschrieben: „Tag 3. Der Stein ruft. Ich glaube, er kennt meinen Namen.“'],
+['n3','Halbes Tagebuch','„Varga sagt, wir sind sieben. Ich zähle immer acht Schatten am Feuer. Ich hab’s keinem erzählt.“'],
+['n4','Brief an Brenn','„Brenn, alter Sturkopf. Wenn du das findest, hab ich’s nicht geschafft. Streich mich nicht. Mach einen Haken. Ich komm schon noch.“'],
+['n5','Gebet, in Knochen geritzt','„Morvane, Hüterin, lass mich liegen. Ich will nicht wieder aufwachen.“'],
+['n6','Rechnung eines Händlers','„Drei Heiltränke, ein Seil, eine Laterne. Bezahlt mit einem Zahn. Guter Zahn.“'],
+['n7','Rußige Zeichnung','Ein Kind hat einen großen schwarzen Stein gemalt, und darum herum viele kleine Leute, die sich an den Händen halten.'],
+['n8','Hilds Notiz','„Glut aus dem Schlund schmilzt Silber nicht. Silber schmilzt Glut. Ignar hatte recht. Ich hasse es, wenn er recht hat.“'],
+['n9','Gefrorener Brief','„Svala, wenn du das findest: Ich halte das Tor. Geh nach oben. Wartet nicht auf mich. – S.“'],
+['n10','Seite aus Brenns Buch','Eine herausgerissene Seite. Hunderte Namen, alle mit Strich. Nur einer hat einen Haken. Er ist so oft nachgezogen, dass das Papier durchgerissen ist.'],
+['n11','Stimme im Fels','Wenn du das Ohr an den Fels legst, hörst du Zählen. Ganz leise. Es ist bei einer Zahl, die du nicht aussprechen kannst.'],
+['n12','Vargas Abzeichen?','Ein Ordensabzeichen mit einem V. Es ist neu, als hätte es jemand erst gestern hier verloren. Varga hat ihres noch. Oder?']];
+const gName=f=>{const ai=Math.min(4,Math.floor((f-1)/10));return f%10===5?TW[ai].n:AREAS[ai].boss};
+function findNote(){const left=FUNDE.filter(x=>!meta.lore.includes(x[0]));if(!left.length)return false;const [id,t,x]=pick(left);P.ess+=3;log(`Fundstück: ${t}. ${x}`,'good');unlock(id);return true}
+function memento(f){const M=GLORE[f].m,TY={j:'leben',h:Object.keys(XT.h)[1]||Object.keys(XT.h)[0],g:Object.keys(XT.g)[0],w:'speer',a:f===45?'mantel':'platte'};const it=buildItem(M.slot,TY[M.slot]||Object.keys(M.slot==='w'?WT:M.slot==='a'?AT:XT[M.slot])[0],f>=25?3:2,f+3,RAR[f>=25?3:2].m*1.08);it.name=M.n;it.src='Erinnerung an '+gName(f);it.memento=1;return it}
 const AUSGANG=[
 'Das Ungezählte fällt auseinander, in tausend Gestalten, und keine davon steht wieder auf.\nDie Striche in der Luft verblassen, einer nach dem anderen. Dann ist es still. Zum ersten Mal ist der Riss wirklich still.',
 'Wo es gestanden hat, ist ein Spalt im Nichts. Kein Seil, kein Korb. Nur kalte Luft, die von irgendwo oben kommt, und ein Geruch, den du kennst. Regen. Gras. Rauch von einem Feuer, das nicht der Stein angezündet hat.',
@@ -529,8 +573,11 @@ intro:{p:()=>INTRO,end:()=>meta.tut?[{l:'Ins Lager',fn:()=>{introDone();S.screen
 replay:{p:()=>INTRO,end:()=>[{l:'Zurück ins Lager',fn:()=>S.screen='hub'}]},
 tutEnd:{p:()=>meta.tut?TUT_END.map(x=>x.replace('\nSie drückt dir ein kleines Säckchen in die Hand. „Für den Anfang.“\n+20 Seelensplitter','')):TUT_END,end:()=>[{l:'Zurück ins Lager',fn:()=>{if(!meta.tut)meta.essence+=20;meta.tut=true;unlock('splitter');saveMeta();clearRun();P=null;E=null;S.queue=[];S.vline=null;S.screen='hub'}}]},
 epilog:{p:()=>EPILOG,end:()=>[{l:'Ins Lager',sub:'Der Abstieg endet',fn:()=>{unlock('epilog');climbPick()}}]},
+gpre:{p:()=>[],end:()=>[]},
 ausgang:{p:()=>AUSGANG,end:()=>[{l:'Hinausgehen',sub:'Der Run endet · alles kommt mit · doppelte Splitter',fn:()=>{unlock('ausgang');P.esc=1;meta.escaped=(meta.escaped||0)+1;saveMeta();log('Du gehst dem Licht entgegen. Hinter dir schließt sich der Spalt.','good');storyPages('epilog')}},{l:'Weiter hinab',sub:'Der Riss geht immer weiter',fn:()=>{unlock('ausgang');next()}}]},
 ending:{p:()=>ENDING,end:()=>[{l:'Weiter',fn:()=>{unlock('ende');next()}}]}};
+for(const f in GLORE){STORIES['gp_'+f]={p:()=>GLORE[f].pre,end:()=>[{l:'♛ Dem Wächter entgegentreten',fn:()=>{S.storyNext=0;advance()}}]};STORIES['gw_'+f]={p:()=>GLORE[f].win,end:()=>[{l:'Weiter',fn:next}]}}
+FUNDE.forEach(([id,t,x])=>{LORE[id]={t:'Fundstück: '+t,x}});
 function introDone(){meta.intro=true;['riss','stein','orden','varga','expedition'].forEach(unlock);saveMeta()}
 function clearRun(){try{localStorage.removeItem(RUNSAVE)}catch(e){}}
 function storyPages(id){S.screen='story';S.story={id,i:0}}
@@ -916,9 +963,9 @@ if(e.type==='boss'&&!P.tut&&P.floor===50)P.b50=1;if(e.type==='boss'&&!P.tut&&P.f
 if(e.ev&&!P.tut){const it=genItem(5,2,src,used);it.src=nm;used.push(it.slot);S.queue.push({k:'loot',it});if(R()<.35){const it2=genItem(6,3,src,used);it2.src=nm;S.queue.push({k:'loot',it:it2})}const mk2='m'+Math.min(4,AREAS.indexOf(areaOf(P.floor)));addMat(mk2,ri(3,4));addMat('kern',1);sys(`${nm} hinterlässt deutlich mehr als ein gewöhnlicher Wächter.`)}
 if(e.type==='boss'&&!P.tut&&foeKey(e)==='b4'&&!meta.frost){meta.frost=1;saveMeta();sys('Die Frostgruft ist bezwungen. Oben erzählt man sich, dass die alten Wächter seitdem unruhig sind.')}
 if(e.type==='boss'&&P.tut){sys('Prüfung bestanden.');S.queue.push({k:'story',id:'tutEnd'})}
-else if(e.type==='boss'){P.bosses++;sys(`Torwächter bezwungen. Etage ${P.floor} gesichert.`);if(e.trial){meta.rankPend=e.trial;P.trial=0;saveMeta();sfx('win');sys(`Prüfung bestanden! Kehr ins Lager zurück. Varga wartet am Stein, um dich als ${RANG[e.trial].n} aufzunehmen.`)}
+else if(e.type==='boss'){P.bosses++;sys(`Torwächter bezwungen. Etage ${P.floor} gesichert.`);try{const f=P.floor;if(GLORE[f]&&!(meta.gwin||[]).includes(f)&&e.base===gName(f)){meta.gwin=(meta.gwin||[]).concat(f);saveMeta();const es=10+f,gd=f*12;P.ess+=es;P.gold+=gd;const mi=memento(f);S.queue.unshift({k:'loot',it:mi});P.gwPend=f;log(`Erinnerung gefunden: ${mi.name}. +${es} ✧ · +${gd} Gold`,'goldt')}}catch(x){}if(e.trial){meta.rankPend=e.trial;P.trial=0;saveMeta();sfx('win');sys(`Prüfung bestanden! Kehr ins Lager zurück. Varga wartet am Stein, um dich als ${RANG[e.trial].n} aufzunehmen.`)}
  const bi=P.floor/10;if(P.floor%10===0&&bi<=4){const nw=!meta.lore.includes('b'+bi);unlock('b'+bi);if(nw&&!(meta.saga||{})['i'+bi])setTimeout(()=>saga('i'+bi),1800)}
- if(P.floor===50&&!meta.lore.includes('ende'))S.queue.push({k:'story',id:'ending'});
+ if(P.floor===50&&!meta.lore.includes('ende'))S.queue.push({k:'story',id:'ending'});if(P.gwPend){S.queue.push({k:'story',id:'gw_'+P.gwPend});P.gwPend=0}
  S.queue.push({k:'gate'})}
 next()}
 
@@ -1028,6 +1075,7 @@ const g=goldAmt(3);P.gold+=g;log(`Du findest ${g} Gold.`,'goldt');
 if(R()<.3){log('Du findest einen Heiltrank.','good');gainPot()}
 if(R()<.5){const it=genItem(1);S.queue.push({k:'loot',it})}
 if(R()<.4)addMat('m'+Math.min(4,AREAS.indexOf(areaOf(P.floor))),ri(1,2));
+if(R()<.3)findNote();
 room('Eine verlassene Schatzkammer. Die meisten Truhen sind offen und voller Spinnweben, aber ein paar sind noch zu.',()=>[{l:'Weitergehen',fn:next}],'schatz')}
 function roomRast(){const h=Math.round(maxHp()*.3);P.rests=(P.rests||0)+1;
 room('Das Feuer knistert. Für einen Moment hörst du sonst nichts.',()=>[
@@ -1446,7 +1494,7 @@ if(d.fog)h+='<div class="fog"></div><div class="fog f2"></div>';
 const dp=(typeof P!=='undefined'&&P&&P.floor&&!o.dead&&/^[gbtko]/.test(k)&&k!=='o1')?Math.min(1,P.floor/45):0;
 return `<div class="art img${o.elite?' elite':''}${o.boss?' boss':''}${o.dead?' dead':''}">${h}<div class="edge"${dp?` style="box-shadow:inset 0 0 ${36+dp*60}px ${10+dp*26}px #16161b"`:''}></div></div>`}
 function artFor(){const s=S.screen;
-if(s==='hub'){const c=meta.camp||0;for(let i=Math.min(5,c);i>=1;i--)if(IMG['l'+i])return artImg('l'+i,{camp:c});return artImg('o1',{camp:c})}if(s==='end'&&S.end&&S.end.sh&&S.end.sh.esc&&IMG.w19)return artImg('w19',{boss:true,dead:true});if(s==='end'&&S.end&&S.end.sh&&S.end.sh.won&&IMG.b5)return artImg('b5',{boss:true,dead:true});if(s==='end'&&S.end&&S.end.recap&&S.end.recap.key)return artImg(S.end.recap.key,{elite:true,dead:true});if(s==='rite')return artImg('o1',{rite:true});if(s==='forge'||s==='armory')return artImg('x2');if(s==='brut')return artImg(IMG.x17?'x17':'x2');if(s==='story'&&S.story&&S.story.id==='ausgang'&&IMG.nw19)return artImg('nw19');if(s==='story'&&S.story&&S.story.id==='epilog')return artImg('o1');if(s==='story'&&S.story&&/^bq/.test(S.story.id))return IMG.x4?artImg('x4'):'';if(s==='story'||s==='quests')return artImg('x1');
+if(s==='hub'){const c=meta.camp||0;for(let i=Math.min(5,c);i>=1;i--)if(IMG['l'+i])return artImg('l'+i,{camp:c});return artImg('o1',{camp:c})}if(s==='end'&&S.end&&S.end.sh&&S.end.sh.esc&&IMG.w19)return artImg('w19',{boss:true,dead:true});if(s==='end'&&S.end&&S.end.sh&&S.end.sh.won&&IMG.b5)return artImg('b5',{boss:true,dead:true});if(s==='end'&&S.end&&S.end.recap&&S.end.recap.key)return artImg(S.end.recap.key,{elite:true,dead:true});if(s==='rite')return artImg('o1',{rite:true});if(s==='forge'||s==='armory')return artImg('x2');if(s==='brut')return artImg(IMG.x17?'x17':'x2');if(s==='story'&&S.story&&/^g[pw]_/.test(S.story.id)){try{const f=+S.story.id.slice(3),n=gName(f);return artImg(foeKey({name:n,base:n,type:'boss'}),{boss:true,dead:S.story.id[1]==='w'})}catch(x){}}if(s==='story'&&S.story&&S.story.id==='ausgang'&&IMG.nw19)return artImg('nw19');if(s==='story'&&S.story&&S.story.id==='epilog')return artImg('o1');if(s==='story'&&S.story&&/^bq/.test(S.story.id))return IMG.x4?artImg('x4'):'';if(s==='story'||s==='quests')return artImg('x1');
 if(!P)return'';const ai=Math.min(4,Math.max(0,AREAS.indexOf(areaOf(P.floor||1))));
 if(s==='acard')return artImg('o'+(2+ai),{area:true});if(s==='doors'){if(S.fireOpen)return artImg(ai&&IMG['r'+(ai+1)]?'r'+(ai+1):'o8');const nf=P.floor+1,boss=P.tut?nf===3:nf%5===0;if(boss){const ai2=Math.min(4,Math.max(0,AREAS.indexOf(areaOf(nf)))),vk='v'+(ai2+1+(nf%10===0?5:0));return artImg(!P.tut&&nf<=50&&IMG[vk]?vk:'o7')}return artImg('o'+(2+Math.min(4,Math.max(0,AREAS.indexOf(areaOf(nf))))))}
 if(s==='gate'&&P.floor>20&&P.floor<=40&&P.floor!==30&&!ropeAt(P.floor)){const rk=P.gateK&&IMG['r'+P.gateK]?'r'+P.gateK:null;if(rk)return artImg(rk);if(P.gateK&&IMG[P.gateK])return artImg(P.gateK,{dead:true})}
@@ -1706,7 +1754,7 @@ if(typeof claude!=='undefined'&&meta.runs>=1)btn(g,'Ordensbuch',()=>{S.screen='g
 doors(){if(resetArm)resetArm=false;
 const nf=P.floor+1,boss=P.tut?nf===3:nf%5===0;
 scene(`<p>${P.floor===0?'Der Gang liegt dunkel vor dir.':`Etage ${P.floor} liegt hinter dir.`}${boss?' '+gateText(nf):''}</p>${boss&&P.trial&&RANG[P.trial]&&RANG[P.trial].f===nf?'<p class="small" style="color:#c98f5c">Heute prüft dich der Orden. Der Wächter ist stärker als sonst.</p>':''}<p class="dim small">Als Nächstes: Etage ${nf} · ${areaOf(nf).name}</p>`);
-let g=group('');btn(g,boss?'♛ Zum Torwächter':'Weitergehen',advance,{delay:600,cls:'big'+(boss?' danger':'')});
+let g=group('');btn(g,boss?'♛ Zum Torwächter':'Weitergehen',()=>{if(boss&&!P.tut&&GLORE[nf]&&!(meta.gpre||[]).includes(nf)&&!(meta.gwin||[]).includes(nf)){meta.gpre=(meta.gpre||[]).concat(nf);saveMeta();S.storyNext=1;S.storyF=nf;storyPages('gp_'+nf)}else advance()},{delay:600,cls:'big'+(boss?' danger':'')});
 if(!P.tut&&P.fresh&&!P.kills)btn(g,'↩ Abbrechen und zurück ins Lager',abortRun,{delay:300,sub:'Nur ganz am Anfang · Paket und Waffenkammer bleiben unverändert, kein Tod'});
 if(wgOpen(nf))btn(g,'🕳 In den Wurmgang kriechen',()=>{sfx('step');enterDoor({t:'wurm'})},{delay:600,cls:'big danger',sub:'Ein frisch gefressener Tunnel · gefährlicher, aber deutlich mehr Beute'});
 if(P.fireF===P.floor)S.fireOpen=false;
