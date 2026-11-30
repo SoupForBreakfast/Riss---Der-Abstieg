@@ -694,7 +694,7 @@ function genItem(...a){const it=genItem0(...a);try{if(P&&!P.tut&&!P.noPity){cons
 function genItem0(boost=0,minR=0,src=null,not=[]){const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
 let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(x<20+luck*1.8)r=1;r=Math.max(r,minR);
 const m=RAR[r].m*(.9+R()*.2);
-const sw=[['w',30],['a',22],['h',16],['g',16],['j',16]].filter(x=>!not.includes(x[0]));
+const noW=!P.tut&&P.floor<=3&&!P.weapon&&!(P.bag||[]).some(b=>b&&b.slot==='w');const sw=[['w',noW?200:30],['a',22],['h',16],['g',16],['j',16]].filter(x=>!not.includes(x[0]));
 let slot=src&&R()<.7?pick(['w','a'].filter(x=>src[x]&&!not.includes(x)))||wpick(sw):wpick(sw);if(!slot)slot=wpick(sw);
 const type=slot==='w'?(src&&src.w?pick(src.w):pick(Object.keys(WT))):slot==='a'?(src&&src.a?pick(src.a):pick(Object.keys(AT))):pick(Object.keys(XT[slot]));
 const it=buildItem(slot,type,r,f,m);if(r>=1&&!P.tut&&R()<.07)curseItem(it);else if(!P.tut&&f>=4){const act=setAct(),own=act?setN(act):0,cs=CSET[P.cls],ch=act?(act===cs?.22:.11)*(own>=3?1.5:1)+(P.setPity||0)*.05:.12;if((r>=1||act)&&R()<ch){const sid=act&&R()<(act===cs?.7:.5)?act:(R()<.6?cs:pick(Object.keys(SETS)));if(sid===act){const free=[['weapon','w'],['armor','a'],['helm','h'],['gloves','g'],['jewel','j']].filter(([k,sl])=>!(P[k]&&P[k].set===sid)&&!not.includes(sl)).map(x=>x[1]);const nr=Math.max(r,Math.min(2,own),own>=3&&R()<.15?3:0);if(free.length&&!free.includes(slot)||nr!==r){const ns=free.length&&!free.includes(slot)?pick(free):slot,nt=ns==='w'?pick(Object.keys(WT)):ns==='a'?pick(Object.keys(AT)):pick(Object.keys(XT[ns]));const it2=buildItem(ns,nt,nr,f,RAR[nr].m*(.9+R()*.2));it2.set=sid;it2.name+=' '+SETS[sid].t;return it2}}else if(r<1)return it;it.set=sid;it.name+=' '+SETS[sid].t}}return it}
@@ -896,9 +896,9 @@ if(P.bonus.harvest&&!P.tut){P.ess+=P.bonus.harvest}
 if(P.bonus.regen)heal(Math.round(maxHp()*P.bonus.regen/100));
 gainXp(Math.round(e.xp*rm('xp',1)));
 const lc=e.type==='boss'||e.type==='elite'?1:dropPct()/100;
-const src=gearOf(e),nm=e.name;
+const src=gearOf(e),nm=e.name;const lc2=(!P.tut&&P.floor<=3&&!P.weapon&&!(P.bag||[]).some(b=>b&&b.slot==='w'))?Math.max(lc,.85):lc;
 const used=S.queue.filter(q=>q.k==='loot').map(q=>q.it.slot);
-if(R()<lc){const it=e.bounty?genItem(4,2,src,used):genItem(e.type==='boss'?2:e.type==='elite'?1.5:0,0,src,used);it.src=nm;used.push(it.slot);S.queue.push({k:'loot',it})}
+if(R()<lc2){const it=e.bounty?genItem(4,2,src,used):genItem(e.type==='boss'?2:e.type==='elite'?1.5:0,0,src,used);it.src=nm;used.push(it.slot);S.queue.push({k:'loot',it})}
 if(e.bounty){const it=genItem(3,1,src,used);it.src=nm;S.queue.push({k:'loot',it})}
 if(e.ev&&!P.tut&&e.base==='Brakk, der Entfesselte'&&!(meta.evk||{}).brakk){meta.evk=Object.assign({},meta.evk||{},{brakk:1});saveMeta();sys('Unter dem Knochenhaufen bewegt sich etwas. Brakk war nicht das Schlimmste, was hier unten frisst.')}
 if(!P.tut&&e.base==='Vurm, der Stollenfresser'&&!meta.vurm){meta.vurm=1;saveMeta();sys('Vurm ist tot. Aber die Gänge, die er gefressen hat, bleiben. Ab jetzt findest du manchmal einen Wurmgang neben dem normalen Weg.')}
