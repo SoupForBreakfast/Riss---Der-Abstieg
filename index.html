@@ -639,7 +639,7 @@ for(const c of fights){const m=c.pmhp||1;
  if(c.type==='boss'&&c.won&&c.turns!=null&&c.turns<=3)add('BALANCE',`Torwächter ${c.name} (Etage ${c.f}) nach nur ${c.turns} Zügen besiegt, zu leicht.`);
  if(c.type==='boss'&&c.turns!=null&&c.turns>=15)add('BALANCE',`Torwächter ${c.name} (Etage ${c.f}) dauerte ${c.turns} Züge, sehr zäh.`);
  if(c.type==='boss'&&c.php!=null&&c.pmhp&&c.php<c.pmhp*.6)add('RESSOURCEN',`Mit nur ${c.php}/${c.pmhp} LP zum Torwächter ${c.name} (Etage ${c.f})${c.pot?'':', ohne Heiltrank'}.`);
- if(c.type==='boss'&&!c.won&&c.ehp){const el=r.find(x=>/=== Ende: gestorben/.test(x))||'',left=num(/\(LP (\d+)\//,el);if(left!=null)add('BALANCE',`Tod gegen ${c.name}: Er hatte noch ${left} von ${c.ehp} LP (${Math.round(left/c.ehp*100)} %).`)}}
+ if(c.type==='boss'&&!c.won&&c.ehp){const el=r.find(x=>/=== Ende: gestorben/.test(x))||'',left=num(/\(LP (\d+)\//,el);if(left!=null)add('BALANCE',`Tod gegen ${c.name}: noch ${left} von ${c.ehp} LP übrig (${Math.round(left/c.ehp*100)} %).`)}}
 // Ausrüstung
 const f1=fl[0];if(f1&&f1.atk!=null&&fl.length>1){const base=fl.find(o=>o.f===1);if(base&&base.atk>=20)add('BALANCE',`Startangriff ${base.atk} auf Etage 1, sehr hoch (Paket oder Schmiede). Die ersten Etagen sind dann zu leicht.`)}
 for(const o of fl){if(o.f>=10&&/Rüstung –/.test(o.raw)){add('AUSRÜSTUNG',`Ab Etage ${o.f} noch ohne Rüstung.`);break}}
