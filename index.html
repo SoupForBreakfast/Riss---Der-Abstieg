@@ -636,7 +636,7 @@ function rlAdd(t){if(P.inFight&&/^\+\d+ LP \((Lebensraub|Vurmzahn)\)$|blutet\.$|
 function playTick(){try{if(!P||P.tut)return;const n=Date.now(),d=n-(P.lastAct||n);if(d>0&&d<180000)P.playMs=(P.playMs||0)+d;P.lastAct=n}catch(e){}}
 function evTxt(h){return String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()}
 function evSnap0(){return{g:P.gold,hp:P.hp,mh:maxHp(),es:P.ess,po:P.potions,a:atk(),d:def(),it:(P.drops&&P.drops.n)||0,ky:P.keys,pk:(P.perks||[]).length,f:P.floor,t:Date.now()}}
-function evDec(R0,o){try{if(!P||P.tut||!P.rl)return;const key=S.roomKey||'';if(key==='haendler')return;evClose();const nm=evTxt(R0.text).split(/[.!?“]/)[0].slice(0,48),lb=evTxt(o.l).slice(0,40);P.rl.push(`## Ereignis (Etage ${P.floor}) „${nm}“: ${lb}`);P.evSnap=Object.assign(evSnap0(),{k:(key||nm)+'|'+lb,nm,lb,skip:/^(Weitergehen|Weiter|Ignorieren|Liegen lassen|Ablehnen|Nicht anfassen|Zurück)/i.test(lb)})}catch(e){}}
+function evDec(R0,o){try{if(!P||P.tut||!P.rl)return;const key=S.roomKey||'';if(key==='haendler'||key==='anker')return;evClose();const nm=evTxt(R0.text).split(/[.!?“]/)[0].slice(0,48),lb=evTxt(o.l).slice(0,40);P.rl.push(`## Ereignis (Etage ${P.floor}) „${nm}“: ${lb}`);P.evSnap=Object.assign(evSnap0(),{k:(key||nm)+'|'+lb,nm,lb,skip:/^(Weitergehen|Weiter|Ignorieren|Liegen lassen|Ablehnen|Nicht anfassen|Zurück)/i.test(lb)})}catch(e){}}
 function evClose(dead){try{const e=P&&P.evSnap;if(!e)return;P.evSnap=null;const n=evSnap0(),D={g:n.g-e.g,hp:n.hp-e.hp,mh:n.mh-e.mh,es:n.es-e.es,po:n.po-e.po,a:n.a-e.a,d:n.d-e.d,it:n.it-e.it,ky:n.ky-e.ky,pk:n.pk-e.pk,f:Math.max(0,n.f-e.f-1)};const L={g:'Gold',hp:'LP',mh:'max. LP',es:'Splitter',po:'Tränke',a:'Angriff',d:'Vert.',it:'Beute',ky:'Schlüssel',pk:'Fähigkeiten',f:'Etagen übersprungen'};const parts=Object.keys(D).filter(k=>D[k]).map(k=>`${L[k]} ${D[k]>0?'+':''}${D[k]}`);P.rl.push(`  => Ergebnis: ${dead?'tödlich · ':''}${parts.join(', ')||'nichts verändert'}`);
  meta.evStat=meta.evStat||{};const q=meta.evStat[e.k]=meta.evStat[e.k]||{nm:e.nm,lb:e.lb,n:0,skip:e.skip?1:0,dead:0,g:0,hp:0,mh:0,es:0,it:0,a:0,d:0,po:0};q.n++;if(dead)q.dead++;for(const k of ['g','hp','mh','es','it','a','d','po'])q[k]+=D[k];saveMeta()}catch(x){}}
 function evVal(q){const n=q.n||1;return(q.g+q.es*3+q.it*40+q.mh*3+(q.a+q.d)*15+q.hp*.5+q.po*30)/n-q.dead/n*400}
@@ -671,7 +671,7 @@ for(const x of r){
   if(o.mhp!==null&&o.mhp<=0)add('TECHNIK',`Max. LP ${o.mhp} auf Etage ${o.f}`);continue}
  if(x.startsWith('>> Kampf')){cur={type:(x.match(/\((\w+)\)/)||[])[1],name:(x.match(/gegen (.+?): LP/)||[])[1],ehp:num(/: LP (\d+)/,x),eatk:num(/Angriff (\d+)/,x),php:num(/deine LP (-?\d+)\//,x),pmhp:num(/deine LP -?\d+\/(\d+)/,x),f:lastFl?lastFl.f:0,pot:lastFl?lastFl.pot:0,hits:[],turns:null,won:false,taken:0};fights.push(cur);
   if(/NaN|undefined/.test(x))add('TECHNIK',`Kaputter Gegnerwert: ${x.slice(0,120)}`);continue}
- if(cur){const h=num(/−(\d+) LP/,x);if(h&&/trifft dich|Schlag|entfesselt/.test(x))cur.hits.push(h);const t=num(/erlitten (\d+) LP/,x);if(t!==null)cur.taken=t;
+ if(cur){const h=num(/−(\d+) LP/,x);if(h&&/trifft dich|Schlag|entfesselt/.test(x))cur.hits.push(h);if(h&&/trifft dich|Schlag|entfesselt|zieht dir|Feueratem|brennst|Gift|blutest/.test(x))cur.dsum=(cur.dsum||0)+h;const t=num(/erlitten (\d+) LP/,x);if(t!==null)cur.taken=t;
   if(x.startsWith('<< Sieg')){cur.won=true;cur.turns=num(/nach (\d+) Zügen/,x);cur.end=num(/deine LP (-?\d+)\//,x);cur=null}
   else if(/Alles wird schwarz|=== Ende/.test(x)){cur.won=false;cur=null}}
 }
@@ -703,7 +703,7 @@ if(last&&last.f>=10&&last.lvl!=null&&last.lvl<last.f/4)add('BALANCE',`Stufe ${la
  const ES=Object.values(meta.evStat||{}).filter(q=>q.n>=3&&!q.skip);if(ES.length>=4){const so=ES.map(q=>[q,evVal(q)]).sort((a,b)=>b[1]-a[1]),f=q=>`„${q.nm}“ → ${q.lb} (${q.n}×, Ø ${Math.round(q.g/q.n)} Gold, ${Math.round(q.hp/q.n)} LP, ${(q.it/q.n).toFixed(1).replace('.',',')} Gegenst.${q.dead?', '+q.dead+'× tödlich':''})`;add('EREIGNIS',`Über alle Runs am lohnendsten: ${so.slice(0,3).map(x=>f(x[0])).join('; ')}`);add('EREIGNIS',`Über alle Runs am wenigsten lohnend: ${so.slice(-3).reverse().map(x=>f(x[0])).join('; ')}`)}
  const byE={};for(const q of Object.values(meta.evStat||{})){const e=byE[q.nm]=byE[q.nm]||{n:0,skip:0};e.n+=q.n;if(q.skip)e.skip+=q.n}const sk=Object.entries(byE).filter(([n,e])=>e.n>=5&&e.skip/e.n>=.7);if(sk.length)add('EREIGNIS',`Wird meist übersprungen: ${sk.map(([n,e])=>`„${n}“ (${e.skip} von ${e.n})`).join(', ')}. Angebot vermutlich zu unattraktiv oder zu riskant.`)}
 // Besondere Kämpfe (Elites, Duellant, Hausierer …)
-{const el=fights.filter(c=>c.type==='elite');for(const c of el){const l=c.taken||0;if(c.pmhp&&l/c.pmhp>=.7)add('BALANCE',`Elite ${c.name} (Etage ${c.f}) kostete ${Math.round(l/c.pmhp*100)} % deiner max. LP. Härter als ein Torwächter sein sollte.`)}if(el.length)add('KAMPF',`Elite-Kämpfe: `+el.map(c=>{const lost=c.taken||(c.php!=null&&c.end!=null?Math.max(0,c.php-c.end):null);return `${c.name} (E${c.f}): ${c.won?c.turns+' Züge':'verloren'}${lost!=null?', −'+lost+' LP = '+Math.round(lost/(c.pmhp||1)*100)+' %':''}`}).join('; '))}
+{const el=fights.filter(c=>c.type==='elite');for(const c of el){const l=c.taken||c.dsum||0;if(c.pmhp&&l/c.pmhp>=.7)add('BALANCE',`Elite ${c.name} (Etage ${c.f}) kostete ${Math.round(l/c.pmhp*100)} % deiner max. LP. Härter als ein Torwächter sein sollte.`)}if(el.length)add('KAMPF',`Elite-Kämpfe: `+el.map(c=>{const lost=c.taken||c.dsum||(c.php!=null&&c.end!=null?Math.max(0,c.php-c.end):null);return `${c.name} (E${c.f}): ${c.won?c.turns+' Züge':'verloren'}${lost!=null?', −'+lost+' LP = '+Math.round(lost/(c.pmhp||1)*100)+' %':''}`}).join('; '))}
 // Fähigkeit genutzt?
 {let tu=0,sk=0,inF=false;for(const x of r){if(x.startsWith('>> Kampf'))inF=true;else if(x.startsWith('<< Sieg')){tu+=num(/nach (\d+) Zügen/,x)||0;inF=false}else if(inF&&x.startsWith('  » '))sk++}if(tu>=15)add('KAMPF',`Klassenfähigkeit in ${sk} von ${tu} Zügen genutzt (${Math.round(sk/tu*100)} %).${sk/tu<.12?' Sehr selten, vielleicht zu schwach oder Abklingzeit zu lang.':''}`)}
 // Beute
@@ -977,15 +977,15 @@ if(E.hp>0&&c&&(hasU('grimmzahn')||P.bonus.bcut||P.bonus.sader)){if(P.bonus.bcut&
 {const bw=['vurmzahn','wurmkiefer','schlundsense'].find(hasU)||(o.skill&&hasU('brutstab')?'brutstab':null);if(E.hp>0&&bw&&!E.bleed){E.bleed=bleedT();log(`${UNIQ[bw].n} reißt ${enC(E.name,'d')} eine Wunde.`,'crit')}}
 if(E.hp>0&&hasU('ossa')&&R()<.25){E.burn=3;log(`${E.name} brennt.`,'crit')}
 if(E.hp>0&&hasU('ylva')&&R()<.25){E.chill=1;log(`${E.name} ist unterkühlt.`,'dim')}
-{const sc=wp('stun')+(hasU('schlacke')?20:0)+(o.skill?0:(P.bonus.sschwer||0));if(E.hp>0&&sc&&R()*100<sc&&!E.stun){if(stunOk())E.stun=1,log(`💫 Der Hieb haut ${enC(E.name,'a')} aus den Latschen. Betäubt!`,'stunl')}}
+{const sc=wp('stun')+(hasU('schlacke')?20:0)+(o.skill?0:(P.bonus.sschwer||0));if(E.hp>0&&sc&&R()*100<sc&&!E.stun&&!(E.sImm>0)){if(stunOk())E.stun=1,log(`💫 Der Hieb haut ${enC(E.name,'a')} aus den Latschen. Betäubt!`,'stunl')}}
 if(E.hp>0&&P.bonus.sfunke&&!o.skill&&!(E.burn>0)&&R()*100<P.bonus.sfunke){E.burn=3;log(`${E.name} brennt.`,'crit')}
 const l=lsP();if(l>0){const h=heal(Math.ceil(d*l/100));if(h>0)log(`+${h} LP (Lebensraub)`,'good')}
 return d}
 const wucht=()=>P&&P.cls==='krieger'?Math.min(60,def()):0;
 function atkPrev(e){let m=1;if(P.cls==='krieger')m*=1+wucht()/100;if(P.bonus.exec&&e.hp/e.maxHp<.3)m*=1+P.bonus.exec/100;if(P.frozen)m*=.5;if(hasU('kaelen'))m*=1+(1-P.hp/maxHp())*.6;m*=1+bb(e.base);if(P.bulw)m*=1.4;if(P.cls==='blut'&&P.hp<maxHp()*.5)m*=1.25+(P.bonus.rdurst||0)/100;if(P.bonus.berserk&&P.hp<maxHp()*.5)m*=1+P.bonus.berserk/100;let d=Math.max(1,atk()*m-e.def*(1-wp('pierce')/100));if(e.shield)d*=.25;return Math.max(1,Math.round(d))}
-function stunOk(){if(E&&E.type==='boss'&&R()<.3){log(`${E.name} schüttelt die Betäubung ab.`,'bad');return false}return true}
+function stunOk(){if(E&&E.sImm>0){log(`${E.name} ist noch wachsam und lässt sich nicht gleich wieder betäuben.`,'dim');return false}if(E&&E.type==='boss'&&R()<.3){log(`${E.name} schüttelt die Betäubung ab.`,'bad');return false}return true}
 function useSkill(){const c=P.cls;log(`» ${CLS[c].skill.name}`,'sys');
-if(c==='krieger'){dealDmg(1.25*(1+(P.bonus.kskill||0)/100),{skill:1});if(E.hp>0&&stunOk()){E.stun=1;log(`💫 ${E.name} ist betäubt!`,'stunl')}}
+if(c==='krieger'){const hd=dealDmg(1.25*(1+(P.bonus.kskill||0)/100),{skill:1});if(E.hp>0&&hd===0)log(`${E.name} ist nicht getroffen, keine Betäubung.`,'dim');else if(E.hp>0&&stunOk()){E.stun=1;log(`💫 ${E.name} ist betäubt!`,'stunl')}}
 else if(c==='klinge'){for(let i=0;i<3&&E.hp>0;i++)dealDmg(.8,{skill:1,cb:15})}
 else if(c==='magier'){const ov=1+(P.ovl||0)*.2;if(P.ovl)log(`Die Überladung entlädt sich (+${P.ovl*20} %).`,'crit');P.ovl=0;dealDmg(2.1*ov,{pierce:1,skill:1});if(E.hp>0&&P.bonus.mecho){log('Runenecho!','crit');dealDmg((P.bonus.mecho>1?P.bonus.mecho/100:.85)*ov,{pierce:1,skill:1})}if(E.hp>0){E.burn=3;log(`${E.name} brennt.`,'crit')}}
 else if(c==='blut'){const d=dealDmg(2,{skill:1});const h=heal(Math.round(d*(.5+(P.bonus.rpakt||0)/100)));if(h)log(`+${h} LP`,'good')}
@@ -996,10 +996,10 @@ function enemyTurn(){if(E.bleiche&&!E.ph2&&E.hp>0&&E.hp<E.maxHp*.5){E.ph2=1;E.at
 if(E.burn>0){const d=Math.max(1,Math.round(atk()*.4*(1+(P.bonus.mburn||0)/100)));E.hp-=d;E.burn--;log(`${E.name} brennt: ${d} Schaden.`,'crit');if(E.hp<=0)return}
 if(E.pdot>0){const d=Math.max(1,Math.round(E.maxHp*.05));E.hp-=d;E.pdot--;log(`${E.name} leidet unter Gift: ${d} Schaden.`,'dim');if(E.hp<=0)return}
 if(E.bleed>0){const d=Math.max(1,Math.round(atk()*(brutSet()?.6:.3)+(brut3()?E.maxHp*(E.type==='boss'||E.bleiche?.01:.02):0)));E.hp-=d;E.bleed--;log(`${E.name} blutet: ${d} Schaden.`,'crit');if(hasU('vurmzahn')){const h=heal(Math.round(d/2));if(h)log(`+${h} LP (Vurmzahn)`,'good')}if(hasU('schlundsense')&&P.cls==='blut'){P.bres=Math.min(Math.round(maxHp()*.25),(P.bres||0)+d)}if(E.hp<=0)return}
-if(E.regen&&E.hp<E.maxHp&&dot){log(E.bleed>0?`${E.name} blutet, die Wunden schließen sich nicht.`:`${E.name}s Wunden schließen sich nicht.`,'good')}else if(E.regen&&E.hp<E.maxHp){const h=Math.round(E.maxHp*E.regen);E.hp=Math.min(E.maxHp,E.hp+h);log(`${E.name} regeneriert ${h} LP.`,'dim')}
+if(E.regen&&E.hp<E.maxHp&&dot){log(E.bleed>0?`${E.name} blutet, die Wunden schließen sich nicht.`:`Die Wunden von ${enC(E.name,'d')} schließen sich nicht.`,'good')}else if(E.regen&&E.hp<E.maxHp){const h=Math.round(E.maxHp*E.regen);E.hp=Math.min(E.maxHp,E.hp+h);log(`${E.name} regeneriert ${h} LP.`,'dim')}
 if(E.enrage&&!E.raged&&E.hp<E.maxHp*.5){E.raged=true;E.atk=Math.round(E.atk*1.5);log(`${E.name} gerät in Raserei!`,'bad')}
 E.shield=false;E.mirror=false;
-if(E.stun>0){E.stun--;log(`💫 ${E.name} taumelt benommen und setzt aus.`,'stunl');return}
+if(E.stun>0){E.stun--;if(!E.stun)E.sImm=1;log(`💫 ${E.name} taumelt benommen und setzt aus.`,'stunl');return}if(E.sImm>0)E.sImm--;
 E.turn++;let mech=null;if(E.mechs&&E.turn%E.mechEvery===0){mech=E.mechs[(E.mi||0)%E.mechs.length];E.mi=(E.mi||0)+1;if(doMech(mech))return}
 const heavy=E.mechs?mech==='heavy':E.heavyEvery&&E.turn%E.heavyEvery===0,hits=E.double&&!heavy?2:1;
 for(let i=0;i<hits;i++){
@@ -1017,7 +1017,7 @@ function kesselCheck(){if(P.kessel&&P.hp>0&&P.hp<maxHp()*.25){P.kessel=0;P.hp=ma
 function mechHit(d){d=Math.max(1,Math.min(Math.round(d),Math.round(maxHp()*.55)));if(P.rsh>0){const a=Math.min(P.rsh,d);P.rsh-=a;d-=a;log(d<=0?'Der Runenschild fängt es ab.':`Der Runenschild fängt ${a} ab.`,'dim');if(P.rsh<=0)log('Der Runenschild zerbricht.','dim')}if(P.bonus.rlast&&!P.rlastU&&P.hp-d<=0&&P.hp>1){P.rlastU=true;d=P.hp-1;log('Todesverachtung! Du bleibst stehen.','crit')}P.hp-=d;kesselCheck();return d}
 function doMech(m){const dm=(P.defending?(P.cls==='krieger'?.3:.4):1)*(1-drP()/100);
 if(m==='shield'){E.shield=true;log(`${E.name} verschanzt sich hinter einem Schild.`,'dim');return true}
-if(m==='mirror'){E.mirror=true;log(`${E.name}s Haut wird glatt wie ein Spiegel. Wer jetzt zuschlägt, trifft sich selbst.`,'bad');return true}
+if(m==='mirror'){E.mirror=true;log(`Die Haut von ${enC(E.name,'d')} wird glatt wie ein Spiegel. Wer jetzt zuschlägt, trifft sich selbst.`,'bad');return true}
 if(m==='warcry'){if((E.wc||0)>=3){log(`${E.name} brüllt wieder, aber härter geht es nicht mehr.`,'dim');return false}E.wc=(E.wc||0)+1;E.atk=Math.round(E.atk*1.2);log(`${E.name} brüllt einen Kriegsschrei. Seine Schläge werden härter (${E.wc}/3).`,'bad');return true}
 if(m==='breath'){const d=mechHit((E.atk*1.3-def()*.5)*dm);P.burn=3;log(`Feueratem! −${d} LP – du brennst.`,'bad');return true}
 if(m==='drain'){const d=mechHit(maxHp()*.15*dm);E.hp=Math.min(E.maxHp,E.hp+(E.bleed>0?d:d*2));if(E.bleed>0)log(`Die Blutung hemmt die Heilung von ${enC(E.name,'d')}: nur noch halb so stark.`,'good');if(d>0)log(`${E.name} zieht dir das Leben aus dem Leib. −${d} LP`,'bad');else log(`${E.name} greift nach deinem Leben, aber der Runenschild hält.`,'dim');return true}
