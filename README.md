@@ -1,4 +1,4 @@
-# ANKER – Into the Abyss
+# TALLY – Into the Abyss
 
 Ein textbasiertes Dungeon-Roguelike. Steig in den Riss hinab, werde stärker, komm zurück – oder auch nicht.
 

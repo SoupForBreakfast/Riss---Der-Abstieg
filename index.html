@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>ANKER – Into the Abyss</title>
+<title>TALLY – Into the Abyss</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0c0e">
 <link rel="icon" href="icons/icon-192.png">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="ANKER">
+<meta name="apple-mobile-web-app-title" content="TALLY">
 <style>
 :root{--bg:#0c0c0e;--fg:#d9d6cf;--dim:#77746d;--line:#2b2b30;--accent:#6fb3ff;--red:#d65a5a;--gold:#d9b45a;--green:#80c784;--purple:#b98bff;--orange:#ff9d4d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -196,7 +196,7 @@ body.lowhp #stage{animation:lowhp 1s ease-in-out infinite}
 </head>
 <body>
 <div id="app">
-<div class="top"><h1>A N K E R</h1><button id="cfgb" onclick="openCfg()" aria-label="Einstellungen">⚙</button><button id="snd" onclick="sndToggle()">♪ Ton an</button></div>
+<div class="top"><h1>T A L L Y</h1><button id="cfgb" onclick="openCfg()" aria-label="Einstellungen">⚙</button><button id="snd" onclick="sndToggle()">♪ Ton an</button></div>
 <div id="stats"></div>
 <div id="stage">
 <div id="scene"></div>
@@ -757,12 +757,12 @@ return out}
 
 function rlReport(){const r=meta.lastRun;let t=r?r.join('\n'):'';if(r){const a=rlAudit(r);try{const sm=rlSum(r);if(sm){const v=rlTrend(sm);a.push(...v)}}catch(x){}t+='\n\n=== Automatische Prüfung ===\n'+(a.length?a.join('\n'):'Keine Auffälligkeiten gefunden.')}const E=meta.errs||[],T=meta.errsT||[],since=meta.lastRunT||0,ev=E.filter((x,i)=>(T[i-(E.length-T.length)]||0)>=since);t+='\n\n=== Fehlerprotokoll dieses Runs ===\n'+(ev.length?ev.join('\n'):'Keine technischen Fehler.');t+=`\n\n(${t.split('\n').length+2} Zeilen${(meta.lastRun||[]).length>=3000?', Verlauf auf die letzten 3000 Zeilen gekürzt':''})`;return t}
 function rlParts(){const t=rlReport();if(t.length<=18000)return[t];const L=t.split('\n'),out=[];let c='';for(const l of L){if(c.length+l.length+1>17500){out.push(c);c=''}c+=(c?'\n':'')+l}if(c)out.push(c);return out.map((x,i)=>`[Teil ${i+1}/${out.length}]\n`+x)}
-function rlFile(){const t=rlReport();if(!t){log('Noch kein Run-Bericht vorhanden.','dim');return}const d=new Date(),z=n=>String(n).padStart(2,'0'),fn=`anker-bericht-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.txt`;const blob=new Blob([t],{type:'text/plain'});const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);log(`Run-Bericht gespeichert: ${fn}. Hänge die Datei im Chat an.`,'good')};try{const f=new File([blob],fn,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'ANKER Run-Bericht'}).then(()=>log('Run-Bericht geteilt.','good'),e=>{if(!e||e.name!=='AbortError')dl()});return}}catch(e){}dl()}
+function rlFile(){const t=rlReport();if(!t){log('Noch kein Run-Bericht vorhanden.','dim');return}const d=new Date(),z=n=>String(n).padStart(2,'0'),fn=`tally-bericht-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.txt`;const blob=new Blob([t],{type:'text/plain'});const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);log(`Run-Bericht gespeichert: ${fn}. Hänge die Datei im Chat an.`,'good')};try{const f=new File([blob],fn,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'TALLY Run-Bericht'}).then(()=>log('Run-Bericht geteilt.','good'),e=>{if(!e||e.name!=='AbortError')dl()});return}}catch(e){}dl()}
 function devBox(g){if(!(meta.lastRun||(meta.errs&&meta.errs.length)))return;btn(g,S.devOpen?'🛠 Dev-Tools schließen':'🛠 Dev-Tools',()=>{S.devOpen=!S.devOpen},{sub:S.devOpen?'':'Run-Bericht für die Fehlersuche',delay:80});if(S.devOpen)rlBtns(g,`${meta.lastRun?meta.lastRun.length:0} Zeilen${meta.errs&&meta.errs.length?` · ${meta.errs.length} Fehler protokolliert`:''} · zum Einfügen im Chat mit Claude`)}
 const GAMEURL='https://soupforbreakfast.github.io/Riss---Der-Abstieg/';
 function shareTxt(x){const sh=x.sh||{},rc=x.recap,c=CLS[x.cls].name;
 const head=sh.esc?`✦ Ich bin dem Riss entkommen, nach ${x.floor} Etagen.`:sh.won?`✦ Ich habe das Namenlose besiegt und bin bis Etage ${x.floor} gekommen.`:x.retreat?`⛰ Lebend zurück aus Etage ${x.floor}.`:`☠ Gestorben auf Etage ${x.floor}${rc&&rc.killer?`, getötet von ${rc.killer}`:''}.`;
-return `${head}\n${c} · Stufe ${x.lvl} · ${x.kills} Gegner${x.newBest?' · neuer Rekord':''}\nSchaffst du es tiefer? ANKER – Into the Abyss\n${GAMEURL}`}
+return `${head}\n${c} · Stufe ${x.lvl} · ${x.kills} Gegner${x.newBest?' · neuer Rekord':''}\nSchaffst du es tiefer? TALLY – Into the Abyss\n${GAMEURL}`}
 function shareCard(x){return new Promise(res=>{const sh=x.sh||{},rc=x.recap,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  if(im){const r=Math.max(W/im.width,IH/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(W-w)/2,(IH-h)/2,w,h)}
@@ -771,7 +771,7 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  const F=(sz,b)=>c.font=`${b?'bold ':''}${sz}px Georgia,'Times New Roman',serif`;c.textAlign='center';c.textBaseline='alphabetic';
  const T=(t,y,sz,col,b,mw)=>{F(sz,b);let s=t;if(mw&&c.measureText(s).width>mw){while(s.length>4&&c.measureText(s+'…').width>mw)s=s.slice(0,-1);s=s.trimEnd()+'…'}c.fillStyle=col;c.fillText(s,W/2,y)};
  c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=12;
- if(c.letterSpacing!==undefined)c.letterSpacing='14px';T('ANKER',92,64,'#d9d6cf',1);if(c.letterSpacing!==undefined)c.letterSpacing='6px';T('DER ABSTIEG',134,26,'#77746d');if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ if(c.letterSpacing!==undefined)c.letterSpacing='14px';T('TALLY',92,64,'#d9d6cf',1);if(c.letterSpacing!==undefined)c.letterSpacing='6px';T('DER ABSTIEG',134,26,'#77746d');if(c.letterSpacing!==undefined)c.letterSpacing='0px';
  const hc=sh.won||sh.esc?'#d9b45a':x.retreat?'#80c784':'#d65a5a';
  T(sh.esc?'Dem Riss entkommen':sh.won?'Das Namenlose ist gefallen':x.retreat?'Lebend wieder oben':'Unten geblieben',640,46,hc);
  T(`Etage ${x.floor}`,775,140,'#d9d6cf',1);c.shadowBlur=0;
@@ -785,8 +785,8 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  const k=sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src=`img/${k}.webp`}else draw(null)})}
 async function shareRun(){const x=S.end;if(!x)return;const txt=shareTxt(x);let blob=null;try{blob=await shareCard(x)}catch(e){}
 const fn=`riss-etage-${x.floor}.png`;
-try{if(blob&&navigator.share){const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'ANKER – Into the Abyss'});return}}
- if(navigator.share){await navigator.share({text:txt,title:'ANKER – Into the Abyss',url:GAMEURL});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{if(blob&&navigator.share){const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'TALLY – Into the Abyss'});return}}
+ if(navigator.share){await navigator.share({text:txt,title:'TALLY – Into the Abyss',url:GAMEURL});return}}catch(e){if(e&&e.name==='AbortError')return}
 if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 log(copyText(txt)?'Bild gespeichert und Text kopiert. Schick beides an deine Freunde.':'Bild gespeichert.','good')}
 function rlBtns(g,sub){btn(g,'💾 Run-Bericht als Datei',rlFile,{sub:'Vollständig, ohne Längengrenze · im Chat als Datei anhängen'});const P_=rlParts(),LC=P_.map(x=>x.split('\n').length),TOT=rlReport().split('\n').length,cut=(meta.lastRun||[]).length>=3000?' · gekürzt auf die letzten 3000 Verlaufszeilen':'';if(P_.length<2)btn(g,'📋 Run-Bericht kopieren',()=>rlCopy(0),{sub:`${TOT} Zeilen${cut}`+(sub?'<br>'+sub:'')});else{let st=1;P_.forEach((_,i)=>{const a=st,b=st+LC[i]-1;st=b+1;btn(g,`📋 Run-Bericht Teil ${i+1}/${P_.length}`,()=>rlCopy(i),{sub:`Zeilen ${a}–${b} von ${TOT}${cut}<br>`+(i?'Danach einfügen':'Zu lang für einmal · nacheinander kopieren und einfügen')})})}}
@@ -1345,7 +1345,7 @@ function altarUp(o,sl,nr){const b=buildItem(sl,o.type,nr,P.floor,RAR[nr].m),mul=
 function abortRun(){if(!P||!P.fresh||P.kills)return;for(const k of ['weapon','armor','helm','gloves','jewel'])if(P[k]&&P[k].aid&&!meta.armory.some(a=>a.aid===P[k].aid))meta.armory.push(P[k]);for(const it of (P.bag||[]))if(it&&it.aid&&!meta.armory.some(a=>a.aid===it.aid))meta.armory.push(it);meta.pack=P.pack0||meta.pack||{};meta.take=P.take0||[];if(P.bait)meta.bait=1;saveMeta();clearRun();P=null;E=null;S.queue=[];S.screen='hub';sys('Du kletterst wieder hoch, bevor es richtig losgeht. Brenn packt alles zurück in die Kiste.')}
 function fatOf(c){return (meta.classes||[]).length<2?0:Math.min(3,((meta.fat||{})[c])||0)}function restedOf(c){const lp=(meta.lastP||{})[c];return meta.classes.includes(c)&&(meta.runs||0)>=3&&(lp==null||(meta.runs||0)-lp>=2)&&!fatOf(c)}
 function startRunT(){try{meta.lastRunT=Date.now()}catch(e){}}
-function startRun(id){startRunT();meta.react=null;newRun(id);P.fat=fatOf(id);P.rested=restedOf(id);P.rl=[`ANKER Run-Bericht · ${CLS[id].name} · ${new Date().toLocaleString('de-DE')} · Lager-Stufe ${meta.camp||0} · Tiefste Etage bisher ${meta.best||0}${meta.ngp&&meta.endWon?' · Neues Spiel+':''}`];P.ngp=!!(meta.endWon&&meta.ngp&&!S.chal);if(P.ngp)log('Neues Spiel+: Der Riss wehrt sich. Gegner +30 %, Gold und Splitter +50 %, die Erben der Wächter halten alle Tore.','sys');if(!P.tut)statHit('runs');S.queue=[];logs=[];
+function startRun(id){startRunT();meta.react=null;newRun(id);P.fat=fatOf(id);P.rested=restedOf(id);P.rl=[`TALLY Run-Bericht · ${CLS[id].name} · ${new Date().toLocaleString('de-DE')} · Lager-Stufe ${meta.camp||0} · Tiefste Etage bisher ${meta.best||0}${meta.ngp&&meta.endWon?' · Neues Spiel+':''}`];P.ngp=!!(meta.endWon&&meta.ngp&&!S.chal);if(P.ngp)log('Neues Spiel+: Der Riss wehrt sich. Gegner +30 %, Gold und Splitter +50 %, die Erben der Wächter halten alle Tore.','sys');if(!P.tut)statHit('runs');S.queue=[];logs=[];
 _rng=Math.random;P.mod='ruhig';if(S.chal==='week'){const W=weekly();P.mod=W.mod;P.mod2=W.mod2;P.weekly=W.k;log(`Herausforderung · Riss der Woche: ${RMODS[W.mod].n} und ${RMODS[W.mod2].n}, Gegner +20 % stärker. Ziel: Etage ${W.goal}.`,'sys')}else if(S.chal==='day'){const D=daily();P.mod=D.mod;P.daily=D.k;log(`Herausforderung · Riss des Tages: ${RMODS[D.mod].n} (${RMODS[D.mod].d}). Heute sind die Etagen für alle gleich.`,'sys')}S.chal=null;
 P.vow=(!P.tut&&!P.daily&&!P.weekly&&meta.endWon&&vowLoad(meta.vow)>0)?Object.assign({},meta.vow):null;if(P.vow){log(`Schwurlast ${vowLoad(P.vow)}: Du hast dem Stein etwas versprochen. Splitter +${12*vowLoad(P.vow)} %, Gold +${10*vowLoad(P.vow)} %.`,'sys');P.rl.push(`Schwüre: ${VOWS.filter(v=>P.vow[v.id]).map(v=>v.n+' '+P.vow[v.id]).join(', ')} · Last ${vowLoad(P.vow)}`)}
 const pk=vowL('paket')?{}:meta.pack||{},got=[];P.fresh=1;P.pack0=JSON.parse(JSON.stringify(pk));P.take0=(meta.take||[]).slice();if(pk.pot){P.potions=Math.min(potMax(),P.potions+pk.pot);got.push(pk.pot+' Heiltrank')}if(pk.fire){P.kindling+=pk.fire;got.push(pk.fire+' Zunder')}if(pk.key){P.keys+=pk.key;got.push(pk.key+' Schlüssel')}if(pk.bell){P.bells+=pk.bell;got.push(pk.bell+' Händlerglocke')}if(meta.bait&&!P.tut){P.bait=1;meta.bait=0;got.push('Torviks Köder')}if(meta.ropeQ!=null&&!P.tut){P.ropeB=meta.ropeQ;got.push('Seilbündel')}if(pk.nell1){P.bonus.potion+=25;got.push('Starker Trank')}if(pk.nell2){P.bonus.def+=5;got.push('Eisenkraut')}if(pk.nell3){P.bonus.ls+=3;got.push('Blutwurz')}if(pk.nell4){P.kessel=1;got.push('Grinnas Kesseltrank')}if(pk.stone){P.bonus.atk+=3;got.push('Schleifstein')}if(pk.h0){P.bonus.def+=3;got.push('Gehärtete Platten')}if(pk.h1){P.bonus.crit+=5;got.push('Silberschliff')}if(pk.h2){P.bonus.atk+=(meta.wk||{}).glut?8:4;got.push('Glutkern im Griff')}if(pk.h3){P.bonus.hp+=Math.round(maxHp()*.12);P.hp=maxHp();got.push('Eisfutter')}if(pk.h4){P.hEss=1;got.push('Leerenrune')}if(pk.segen){P.bonus.hp+=Math.round(maxHp()*.1);P.hp=maxHp();got.push('Segen des Ordens')}
